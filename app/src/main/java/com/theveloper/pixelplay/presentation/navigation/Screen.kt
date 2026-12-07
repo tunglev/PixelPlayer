@@ -7,6 +7,8 @@ import androidx.compose.runtime.Immutable
 sealed class Screen(val route: String) {
     object Home : Screen("home")
     object Search : Screen("search")
+    object YouTube : Screen("youtube")
+    object YouTubeBatch : Screen("youtube_batch")
     object Library : Screen("library")
     object Settings : Screen("settings")
     object Accounts : Screen("settings_accounts")

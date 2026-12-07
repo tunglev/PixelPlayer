@@ -1,5 +1,11 @@
 # PixelPlayer 🎵
 
+## YouTube integration in this copy
+
+The **PixelPlayer Batch** build also adds **Download a song list**: one phrase per line, first YouTube video result, audio-only downloads, saved per-song progress, pause/resume, and retry failed songs. The private debug signing key is included in `.signing/` for compatible future builds of this batch app.
+
+Open **Search → YouTube · search & download** to search YouTube or paste a video link, then save M4A audio to the music library or an MP4 video to the device. See [YOUTUBE_BUILD_AND_USER_GUIDE.md](YOUTUBE_BUILD_AND_USER_GUIDE.md) for the correct build requirements, installation steps, usage, and validation limitations for this copy.
+
 > [!IMPORTANT]
 > **This repository is archived and no longer maintained.**
 >
@@ -125,9 +131,10 @@
 
 ### Prerequisites
 
-- Android Studio Ladybug | 2024.2.1 or newer
-- Android SDK 29+
-- JDK 11+
+- Android Studio supporting Android Gradle Plugin 9.2.1
+- Android SDK platform 37 and Platform-Tools
+- JDK 21 (full development kit, any vendor)
+- Included Gradle 9.5.1 wrapper
 
 ### Installation
 

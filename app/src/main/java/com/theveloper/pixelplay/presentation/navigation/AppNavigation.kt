@@ -53,6 +53,8 @@ import com.theveloper.pixelplay.presentation.screens.RecentlyPlayedScreen
 import com.theveloper.pixelplay.presentation.screens.AboutScreen
 import com.theveloper.pixelplay.presentation.screens.OpenSourceLicensesScreen
 import com.theveloper.pixelplay.presentation.screens.SearchScreen
+import com.theveloper.pixelplay.presentation.youtube.YouTubeScreen
+import com.theveloper.pixelplay.presentation.youtube.YouTubeBatchScreen
 import com.theveloper.pixelplay.presentation.screens.StatsScreen
 import com.theveloper.pixelplay.presentation.screens.SettingsScreen
 import com.theveloper.pixelplay.presentation.screens.SettingsCategoryScreen
@@ -167,6 +169,25 @@ fun AppNavigation(
                         playerViewModel = playerViewModel,
                         navController = navController,
                         onSearchBarActiveChange = onSearchBarActiveChange
+                    )
+                }
+            }
+            composable(Screen.YouTube.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
+                    YouTubeScreen(
+                        paddingValues = paddingValues,
+                        onBack = { navController.popBackStack() },
+                        onLibrary = { navController.navigateSafely(Screen.Library.route) },
+                        onBatch = { navController.navigateSafely(Screen.YouTubeBatch.route) }
+                    )
+                }
+            }
+            composable(Screen.YouTubeBatch.route) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel, animatedVisibilityScope = this) {
+                    YouTubeBatchScreen(
+                        paddingValues = paddingValues,
+                        onBack = { navController.popBackStack() },
+                        onLibrary = { navController.navigateSafely(Screen.Library.route) }
                     )
                 }
             }

@@ -84,6 +84,8 @@ android {
     }
 
     packaging {
+        // yt-dlp launches the bundled Python, QuickJS and FFmpeg executables.
+        jniLibs.useLegacyPackaging = true
         resources {
             excludes += listOf(
                 "META-INF/INDEX.LIST",
@@ -118,6 +120,12 @@ android {
     }
 
     signingConfigs {
+        getByName("debug") {
+            storeFile = rootProject.file(".signing/pixelplayer-batch-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         create("release") {
             storeFile = file("$rootDir/vz-pixelplay.jks")
             storePassword = keystoreProperties.getProperty("storePassword") ?: "dummyPassword"
@@ -128,7 +136,7 @@ android {
 
     buildTypes {
         debug {
-            applicationIdSuffix = ".debug"
+            applicationIdSuffix = ".batch"
         }
 
         release {
@@ -237,6 +245,9 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.youtubedl.android)
+    implementation(libs.youtubedl.ffmpeg)
+
     // Core & Optimization
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.androidx.profileinstaller)

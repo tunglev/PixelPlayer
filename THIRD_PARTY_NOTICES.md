@@ -1,5 +1,13 @@
 # Third-Party Notices
 
+## YouTube integration dependencies added in this copy
+
+- **youtubedl-android 0.18.1** (`io.github.junkfood02.youtubedl-android:library` and `:ffmpeg`), by yausername and contributors: [source](https://github.com/yausername/youtubedl-android/tree/0.18.1), [GPL-3.0 license](https://github.com/yausername/youtubedl-android/blob/0.18.1/LICENSE).
+- **yt-dlp**, by the yt-dlp contributors: [source](https://github.com/yt-dlp/yt-dlp), [Unlicense](https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE). The Android wrapper bundles an executable and can update it from the official release repositories. Bundled release components can carry additional licenses; see upstream [third-party notices](https://github.com/yt-dlp/yt-dlp/blob/master/THIRD_PARTY_LICENSES.txt).
+- **FFmpeg**, **Python**, and **QuickJS** runtimes are supplied by the Android wrapper's artifacts. Their sources, build instructions, and component notices are available from the wrapper project: [FFmpeg build](https://github.com/yausername/youtubedl-android/blob/0.18.1/BUILD_FFMPEG.md), [Python build](https://github.com/yausername/youtubedl-android/blob/0.18.1/BUILD_PYTHON.md), and the upstream [FFmpeg](https://ffmpeg.org/legal.html), [Python](https://docs.python.org/3/license.html), and [QuickJS](https://bellard.org/quickjs/) projects.
+
+The original PixelPlayer license below and the separate `LICENSE` file are unchanged. The added dependencies do not change the permissions granted by that license. This integration does not grant redistribution rights for the original application.
+
 Portions of this software were originally contributed under the MIT License prior to 2026-05-12. Those contributions remain licensed under the MIT License, and the notice below is preserved as required.
 
 ## MIT License

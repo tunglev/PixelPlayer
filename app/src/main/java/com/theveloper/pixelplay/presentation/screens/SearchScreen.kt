@@ -416,6 +416,16 @@ fun SearchScreen(
                 }
             }
 
+            androidx.compose.material3.FilledTonalButton(
+                onClick = {
+                    keyboardController?.hide()
+                    navController.navigateSafely(Screen.YouTube.route)
+                },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp)
+            ) {
+                Text(stringResource(R.string.youtube_entry))
+            }
+
             val showGenreBrowse by remember(searchQuery) { derivedStateOf { searchQuery.isBlank() } }
             AnimatedContent(
                 targetState = showGenreBrowse,

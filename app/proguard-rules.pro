@@ -175,6 +175,13 @@
 -keep class kotlin.reflect.** { *; }
 
 # Kuromoji
+# yt-dlp's Android wrapper uses Jackson and archive classes at runtime.
+-keep class com.yausername.** { *; }
+-keep class com.theveloper.pixelplay.data.youtube.YouTubeBatch** { *; }
+-keep class com.theveloper.pixelplay.data.youtube.YouTubeVideo { *; }
+-keep class com.fasterxml.jackson.** { *; }
+-keep class org.apache.commons.compress.archivers.zip.** { *; }
+
 -keep class com.atilika.kuromoji.** { *; }
 -keepnames class com.atilika.kuromoji.** { *; }
 -dontwarn com.atilika.kuromoji.**
